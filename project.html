@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lichen Project</title>
+<meta name="description" content="The project in detail: motivation, goals, specifics, and the people who might be involved.">
+<link rel="stylesheet" href="styles.css">
+<!-- ===== ACCESS GATE (speed bump only) ===== -->
+<style id="gate-style">
+  html.locked, html.locked body { overflow: hidden; height: 100%; }
+  html.locked body > *:not(#gate) { display: none !important; }
+  #gate{position:fixed;inset:0;z-index:9999;background:#f5f2eb;display:flex;align-items:center;justify-content:center;}
+  #gate .box{max-width:340px;width:100%;padding:0 24px;text-align:center;}
+  #gate .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9c9a93;margin:0 0 20px;}
+  #gate h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;color:#1c1b19;margin:0 0 26px;}
+  #gate input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #d4d0c4;padding:8px 4px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#1c1b19;text-align:center;letter-spacing:.1em;outline:none;}
+  #gate input:focus{border-bottom-color:#1a3a5c;}
+  #gate button{margin-top:22px;background:transparent;border:1px solid #1a3a5c;color:#1a3a5c;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;cursor:pointer;transition:background .2s,color .2s;}
+  #gate button:hover{background:#1a3a5c;color:#f5f2eb;}
+  #gate .err{min-height:16px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:#9c1a1a;opacity:0;transition:opacity .2s;}
+  #gate .err.show{opacity:1;}
+</style>
+<script>
+(function(){
+  // SHA-256 of the password. Default password: "lichen"
+  // To change it: compute the SHA-256 hex of your new password and replace below.
+  var PASS_HASH = "4625a81f62d0a6337b4a56a703a9c4f246984c6976e82b0d39aa2910c9f40232";
+  var KEY = "lichen_unlocked";
+  try { if (sessionStorage.getItem(KEY) === "1") return; } catch(e){}
+  document.documentElement.classList.add("locked");
+  async function sha256(s){
+    var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    var g = document.createElement("div");
+    g.id = "gate";
+    g.innerHTML = '<div class="box"><p class="k">The Lichen Project</p><h2>Private draft</h2>'+
+      '<input id="gate-in" type="password" autocomplete="off" placeholder="password" aria-label="password">'+
+      '<div><button id="gate-go" type="button">Enter</button></div>'+
+      '<p class="err" id="gate-err">Not quite.</p></div>';
+    document.body.appendChild(g);
+    var inp=g.querySelector("#gate-in"), err=g.querySelector("#gate-err");
+    async function go(){
+      if(await sha256(inp.value)===PASS_HASH){
+        try{sessionStorage.setItem(KEY,"1");}catch(e){}
+        document.documentElement.classList.remove("locked"); g.remove();
+      } else { err.classList.add("show"); inp.value=""; inp.focus(); }
+    }
+    g.querySelector("#gate-go").addEventListener("click", go);
+    inp.addEventListener("keydown", function(e){ if(e.key==="Enter") go(); });
+    inp.focus();
+  });
+})();
+</script>
+<!-- ===== END ACCESS GATE ===== -->
+</head>
+<body>
+
+<header class="site-head">
+  <a class="mark" href="index.html">The Lichen Project</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html">The Idea</a>
+    <a href="communities.html">The Communities</a>
+    <a href="project.html" aria-current="page">The Project</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker reveal d1">The Project &nbsp;·&nbsp;</p>
+    <h1 class="reveal d1">The Proposal</h1>
+    <p class="subtitle reveal d2">
+      living draft document 
+    </p>
+  </section>
+
+  <hr class="reveal d3">
+
+  <!-- ===================================================== -->
+  <!-- SECTION 1 — MOTIVATION / INTENTION                    -->
+  <!-- ===================================================== -->
+  <section class="audience reveal d3">
+    <p class="label">I. &nbsp; Motivation</p>
+    <h2>Open Search</h2>
+    <p>
+      <em>Placeholder.</em> 
+
+      Some humans are more experts than others at living well alongside minds unlike our own. 
+
+      We should assume that these experts have detected principles and practises that address part of the technical alignment problem that AI safety researchers confront today.
+
+      Experts who study and attend to cognition in the wild might include <a href="https://en.wikipedia.org/wiki/Mycology">mycologists</a>, <a href="https://en.wikipedia.org/wiki/Cetology">cetologists</a>, <a href="https://en.wikipedia.org/wiki/Teuthology">teuthologists</a>, <a href="https://en.wikipedia.org/wiki/Myrmecology">myrmecologists</a>, <a href="https://en.wikipedia.org/wiki/Primatology">primatologists</a>, <a href="https://en.wikipedia.org/wiki/Bioacoustics">bioacousticians</a>, <a href="https://en.wikipedia.org/wiki/Zoosemiotics">zoosemioticians</a>, <a href="https://en.wikipedia.org/wiki/Biosemiotics">biosemioticians</a>,
+      
+      It might includes artists and conservationists who have gone into modes of learning and communication that science is too slow and reductionist for. 
+      
+      The task of alignment might not be to invent new solutions but to translate existing frameworks into an age of cohabitation with machines. 
+    </p>
+   
+    <p>
+
+      The importance of this experiment is hard to overstate. 
+
+      The AI alignment community has shown remarkably little interest in studying the most natural place to look for alignment. 
+      
+      To be truly interested in solving the alignment issue is to be open to all sources of truth. 
+
+      Artists and scholars of the natural world have a tendency to remain comfortable in the old world, often harbouring a reasonable 
+      albeit not particularly helpful disain for technology, while Silicon Valley unempeedely rolls out their newest destructive gagets.
+      
+      Obtaining wisdom from the natural world will not suffice. 
+      
+      This wisdom needs to reach and constrain those who are rebuilding our economy and society with automation. 
+      
+      We think that artists and scholars who turn towards the natural world 
+      
+      can and must inform biomimicry for safety, resilience and alignent in AI. 
+        
+    </p>
+
+      <!-- Religious leaders have begun to state what principles AI development should uphold.
+
+      An interfaith agreement is in the works, the pope has spoken and created a working group and people do listen. 
+      
+      They do so in part because religious leaders have authority and have studied the functions of constraints for meaning making.
+
+      Artists occupy a similar position of authority -->
+      
+   
+    <p>
+      <em></em> 
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- ===================================================== -->
+  <!-- SECTION 2 — THE EXPERIMENT                                  -->
+  <!-- ===================================================== -->
+  <section class="audience">
+    <p class="label">II. &nbsp; The Goal</p>
+    <h2>What success might look like</h2>
+    <p>
+      <em>Potential Outcomes</em> 
+      
+    </p>
+    <p>
+      papers published at existing AI alignment workshops at major AI conferences
+      - publically displayed or performed art pieces 
+      - new algorithm designs 
+      - new governance frameworks 
+      - new model regulation frameworks
+      - new legal frameworks proposed
+      - a research agenda of biomimicry for AI safety 
+      - a list of practises for interdisciplinary engagement on the topic 
+      - a list of other research and artistic domains to expand to 
+      - ongoing collaborations 
+
+      <p>
+        <em>Potential Questions</em> 
+      </p>
+
+      What is the soundscape of a language model?
+      Do existing AI products share features with parasidic life forms? 
+      What measures of paradidism in nature can be transferred to AI safety metrics? 
+      What signatures of unhealhty tipping points in ecosystems can be transferred to ecosystems of AI agents? 
+      How can an AI oracle augment the oracle of an oak tree? 
+      What oracular powers are not accessible to AI models? 
+      How can we augment human senses for the natural world without assuming aliveness in the tool itself?  
+      How can we meausure simbiotic relationships between human and artifical minds? 
+      What is the tune of an AI that feeds of satalite imagery? 
+      What AI designs, features and products can help us turn towards rather than away from the natural world? 
+
+
+
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- ===================================================== -->
+  <!-- SECTION 3 — THE SPECIFICS                             -->
+  <!-- ===================================================== -->
+  <section class="audience">
+    <p class="label">III. &nbsp; The Specifics</p>
+    <h2>What the project could entail</h2>
+   
+    <ul class="plain">
+      <li><strong>1. First, a residency or gathering</strong> &mdash; 
+        a small, slow convening rather than a conference; 
+        introductory and deepening talks from all participants, 
+        structured around sharing, making and field practice.</li>
+      <li><strong>2. Seconds, commissioned pairings or triplets</strong> &mdash; 
+        an artist or natural-world scholar matched with an alignment researcher to produce one shared work over a fixed season.</li>
+      <li><strong>3. Third, exhibited works</strong> &mdash; 
+         art pieces that respond to the experience of working collaboratively on the topic. These pieces form the basis of
+         public communication about all unanswered questions.</li>
+    </ul>
+
+  </section>
+
+  
+
+  <!-- ===================================================== -->
+  <!-- SECTION 4 — PARTICIPANTS                              -->
+  <!-- ===================================================== -->
+  <section class="audience">
+    <p class="label">IV. &nbsp; People</p>
+    <h2>Who might be involved</h2>
+  
+    <ul class="plain">
+      <li><strong>MOTH</strong> &mdash; artists, legal scholars and ecologists working with and for nonhuman intelligence and the living world</li>
+      <li><strong>PrincInt</strong> &mdash; researchers already inclined to cast a wide net; AI engineers comfortable with exploratory work.</li>
+      <li><strong>Project Nøya</strong> &mdash; curators, publishers and conveners who sit at the intersection between all attempts at a better world </li>
+    </ul>
+    <p class="note">
+     Contact: noya@carlacremer.net
+    </p>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- IMAGE SUGGESTIONS                                     -->
+  <!-- ===================================================== -->
+  <section class="audience">
+    <p class="label"></p>
+
+    <!-- <figure>
+      <div class="fig-frame">
+        <img src="imgs/fungus.jpg" alt="organic intelligence" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <figcaption><b>organic intelligence.</b></figcaption>
+    </figure>
+    
+    <figure>
+      <div class="fig-frame">
+        <img src="imgs/shoggoth.jpg" alt="artificial intelligence" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <figcaption><b>artificial intelligence.</b></figcaption>
+    </figure> -->
+
+ 
+
+    <p class="note">
+     
+    </p>
+
+    <p class="links-row">
+      <a href="communities.html">&larr; The communities</a>
+      <a href="index.html">The idea &rarr;</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>Project Lichen</span>
+  <span>Draft &mdash; for circulation among collaborators</span>
+</footer>
+
+</body>
+</html>

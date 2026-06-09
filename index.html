@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lichen Project</title>
+<meta name="description" content="Alignment of Research on Unalike Minds">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--dark:#1c1b19;--paper:#f5f2eb;--mid:#9c9a93;--rule:#d4d0c4;--ink:#1a3a5c;--serif-display:"Libre Baskerville",Georgia,serif;--serif-body:"Lora",Georgia,serif;--mono:"IBM Plex Mono",monospace;--measure:680px;--unit:8px;}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--paper);color:var(--dark);font-family:var(--serif-body);font-size:14px;line-height:1.78;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 24px;}
+main{padding-bottom:96px;}
+section{margin:0;}
+.site-head{max-width:var(--measure);margin:0 auto;padding:28px 24px 22px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:12px;}
+.site-head .mark{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dark);text-decoration:none;}
+.site-nav{display:flex;gap:26px;}
+.site-nav a{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease;}
+.site-nav a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+.site-nav a[aria-current="page"]{color:var(--dark);border-bottom-color:var(--dark);}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--mid);margin:0 0 18px;}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink);margin:0 0 14px;}
+h1{font-family:var(--serif-display);font-weight:400;font-size:38px;line-height:1.18;letter-spacing:0.005em;margin:0 0 8px;}
+h2{font-family:var(--serif-display);font-weight:400;font-size:22px;line-height:1.3;margin:0 0 16px;}
+h3{font-family:var(--serif-display);font-weight:400;font-size:17px;line-height:1.4;margin:0 0 10px;}
+.subtitle{font-family:var(--serif-body);font-style:italic;font-size:16px;color:var(--mid);margin:0;line-height:1.6;}
+p{margin:0 0 1em;max-width:var(--measure);}
+.lede{font-size:17px;line-height:1.8;}
+a.inline{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .2s ease;}
+a.inline:hover{border-bottom-color:var(--ink);}
+em{font-style:italic;}strong{font-weight:500;}
+hr{border:0;border-top:1px solid var(--rule);margin:56px 0;}
+.rule-thin{border:0;border-top:1px solid var(--rule);margin:40px 0;}
+.block{padding:8px 0;}.block+.block{margin-top:8px;}
+ul.plain{list-style:none;padding:0;margin:0 0 1em;}
+ul.plain li{padding:10px 0;border-bottom:1px solid var(--rule);}
+ul.plain li:first-child{border-top:1px solid var(--rule);}
+.links-row{margin:14px 0 0;}
+.links-row a{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);margin-right:18px;display:inline-block;padding-bottom:1px;}
+.links-row a:hover{border-bottom-color:var(--ink);}
+figure{margin:32px 0;border:1px solid var(--rule);background:transparent;}
+.fig-frame{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--rule);padding:24px;}
+.fig-frame span{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);text-align:center;line-height:1.9;}
+figcaption{font-family:var(--mono);font-size:10.5px;color:var(--mid);padding:12px 16px;line-height:1.7;}
+figcaption b{color:var(--dark);font-weight:500;letter-spacing:0.04em;}
+.note{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--mid);border-left:1px solid var(--rule);padding:4px 0 4px 16px;margin:18px 0;}
+.site-foot{max-width:var(--measure);margin:0 auto;padding:28px 24px 48px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:var(--mid);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.site-foot a{color:var(--mid);text-decoration:none;border-bottom:1px solid transparent;}
+.site-foot a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+.hero{padding:80px 0 8px;}
+.hero .lede{margin-top:28px;}
+.audience{padding:8px 0;}
+@media (prefers-reduced-motion:no-preference){
+.reveal{opacity:0;transform:translateY(10px);animation:rise .9s cubic-bezier(.2,.6,.2,1) forwards;}
+.reveal.d1{animation-delay:.05s;}.reveal.d2{animation-delay:.18s;}.reveal.d3{animation-delay:.32s;}.reveal.d4{animation-delay:.46s;}.reveal.d5{animation-delay:.60s;}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}}
+@media (max-width:560px){
+h1{font-size:30px;}.hero{padding:48px 0 4px;}.site-head{padding:22px 20px 18px;}.site-nav{gap:18px;}.wrap{padding:0 20px;}}
+</style>
+<!-- ===== ACCESS GATE (speed bump only) ===== -->
+<style id="gate-style">
+  html.locked, html.locked body { overflow: hidden; height: 100%; }
+  html.locked body > *:not(#gate) { display: none !important; }
+  #gate{position:fixed;inset:0;z-index:9999;background:#f5f2eb;display:flex;align-items:center;justify-content:center;}
+  #gate .box{max-width:340px;width:100%;padding:0 24px;text-align:center;}
+  #gate .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9c9a93;margin:0 0 20px;}
+  #gate h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;color:#1c1b19;margin:0 0 26px;}
+  #gate input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #d4d0c4;padding:8px 4px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#1c1b19;text-align:center;letter-spacing:.1em;outline:none;}
+  #gate input:focus{border-bottom-color:#1a3a5c;}
+  #gate button{margin-top:22px;background:transparent;border:1px solid #1a3a5c;color:#1a3a5c;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;cursor:pointer;transition:background .2s,color .2s;}
+  #gate button:hover{background:#1a3a5c;color:#f5f2eb;}
+  #gate .err{min-height:16px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:#9c1a1a;opacity:0;transition:opacity .2s;}
+  #gate .err.show{opacity:1;}
+</style>
+<script>
+(function(){
+  // SHA-256 of the password. Default password: "lichen"
+  // To change it: compute the SHA-256 hex of your new password and replace below.
+  var PASS_HASH = "4625a81f62d0a6337b4a56a703a9c4f246984c6976e82b0d39aa2910c9f40232";
+  var KEY = "lichen_unlocked";
+  try { if (sessionStorage.getItem(KEY) === "1") return; } catch(e){}
+  document.documentElement.classList.add("locked");
+  async function sha256(s){
+    var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    var g = document.createElement("div");
+    g.id = "gate";
+    g.innerHTML = '<div class="box"><p class="k">The Lichen Project</p><h2>Private draft</h2>'+
+      '<input id="gate-in" type="password" autocomplete="off" placeholder="password" aria-label="password">'+
+      '<div><button id="gate-go" type="button">Enter</button></div>'+
+      '<p class="err" id="gate-err">Not quite.</p></div>';
+    document.body.appendChild(g);
+    var inp=g.querySelector("#gate-in"), err=g.querySelector("#gate-err");
+    async function go(){
+      if(await sha256(inp.value)===PASS_HASH){
+        try{sessionStorage.setItem(KEY,"1");}catch(e){}
+        document.documentElement.classList.remove("locked"); g.remove();
+      } else { err.classList.add("show"); inp.value=""; inp.focus(); }
+    }
+    g.querySelector("#gate-go").addEventListener("click", go);
+    inp.addEventListener("keydown", function(e){ if(e.key==="Enter") go(); });
+    inp.focus();
+  });
+})();
+</script>
+<!-- ===== END ACCESS GATE ===== -->
+</head>
+<body>
+
+<header class="site-head">
+  <a class="mark" href="index.html">The Lichen Project</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" aria-current="page">Proposal</a>
+    <a href="communities.html">Contributors</a>
+    <a href="project.html">The Project</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO / BLOCK 1 -->
+  <section class="hero">
+    <p class="kicker reveal d1">A Proposal &nbsp;·&nbsp; Working Draft</p>
+    <h1 class="reveal d1">The Lichen Project</h1>
+    <p class="subtitle reveal d2">A collaboration across scholars and practitioners of interspecies alignment.</p>
+
+    <p class="audience reveal d3">
+      How do we live amongst minds unlike our own? How can we be in right relation
+      with minds that share neither our substrate nor language? 
+      
+      The alignment question long predates advances in artificial intelligence. 
+      The natural world has been running an alignment experiment for hundreds of millions of years. Marine biologists, mycologists,
+      herders and fishermen tune into and learn from the alien life forms of the natural world.
+
+      They are the human practitioners and scholars of alignment. 
+      
+      Here is method and wisdom. It now needs translating into the field of artificial intelligence.
+    </p>
+
+  </section>
+
+  <section class="audience">
+    <p class="label"></p>
+
+    <figure>
+      <div class="fig-frame">
+        <img src="imgs/fungus.jpg" alt="organic intelligence" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <figcaption><b>organic intelligence.</b></figcaption>
+    </figure>
+    
+    <figure>
+      <div class="fig-frame">
+        <img src="imgs/shoggoth.jpg" alt="artificial intelligence" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <figcaption><b>artificial intelligence.</b></figcaption>
+    </figure>
+
+  </section>
+
+  <!-- BLOCK 2 -->
+  <section class="audience reveal d4">
+    <p class="label">1</p>
+    <p>
+      AI engineers are creating a new technological species or at least one that acts that way. 
+      
+      They are also on a search for governance and safety mechanisms that ensure these new minds can be understood by and supportive of human and more than human life forms. 
+
+      Those solutions have not yet been found and the AI safety community is surprisingly isolated from scholars and practitioners who study alignment in the natural world. 
+
+      Natural ecosystems can be brutal environments, but they can also be stable, resilient and protective of life itself. 
+
+      This stabilty is owed to interspecies communications and sensing, to principles of balance, permiability, containment, renewal and memory. 
+
+      Scholars and artists who study what makes life possible must be in conversation with those who create the algorithms that will inhabit and organize our society soon. 
+
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- BLOCK 3 -->
+  <section class="audience">
+    <p class="label">2</p>
+    <p>
+      Some in AI alignment have already
+      argued that the field must cast a wider net. The alignment problem as a problem of control alone may be framed too narrowly. 
+      
+      We need an engineering field of biomimicry for AI safety. 
+      
+      We need artists to reframe the alignment problem many times over before principles of solutions will emerge. 
+      
+      Under what conditions are life forms constructive versus destructive? Might solutions emerge from relations?
+
+      Should AI be more like fungi? 
+      
+      We think it is worth finding out.
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- BLOCK 4 -->
+  <section class="audience">
+    <p class="label">3</p>
+    <p>
+      This project brings these communities into conversation. It commissions art and
+      research at their intersection. The Lichen Project is exploratory by design &mdash; closer to an
+      artistic practice than to a research program with a fixed endpoint. We are not sure
+      where it leads and this may be the point.
+    </p>
+    <p class="links-row">
+      <a href="communities.html">Meet the communities &rarr;</a>
+      <a href="project.html">Read the project &rarr;</a>
+    </p>
+  </section>
+
+  <section class="audience">
+    <p class="label"></p>
+    <p>
+      contact:
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>The Lichen Project</span>
+  <span>Draft &mdash; for circulation among collaborators</span>
+</footer>
+
+</body>
+</html>

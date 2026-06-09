@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Contributors — The Lichen Project</title>
+<meta name="description" content="The two communities this project hopes to bring into conversation: NYU's More-Than-Human Life Program and Principles of Intelligence (formerly PIBBSS).">
+<link rel="stylesheet" href="styles.css">
+<!-- ===== ACCESS GATE (speed bump only) ===== -->
+<style id="gate-style">
+  html.locked, html.locked body { overflow: hidden; height: 100%; }
+  html.locked body > *:not(#gate) { display: none !important; }
+  #gate{position:fixed;inset:0;z-index:9999;background:#f5f2eb;display:flex;align-items:center;justify-content:center;}
+  #gate .box{max-width:340px;width:100%;padding:0 24px;text-align:center;}
+  #gate .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9c9a93;margin:0 0 20px;}
+  #gate h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:24px;color:#1c1b19;margin:0 0 26px;}
+  #gate input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #d4d0c4;padding:8px 4px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#1c1b19;text-align:center;letter-spacing:.1em;outline:none;}
+  #gate input:focus{border-bottom-color:#1a3a5c;}
+  #gate button{margin-top:22px;background:transparent;border:1px solid #1a3a5c;color:#1a3a5c;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;cursor:pointer;transition:background .2s,color .2s;}
+  #gate button:hover{background:#1a3a5c;color:#f5f2eb;}
+  #gate .err{min-height:16px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:#9c1a1a;opacity:0;transition:opacity .2s;}
+  #gate .err.show{opacity:1;}
+</style>
+<script>
+(function(){
+  // SHA-256 of the password. Default password: "lichen"
+  // To change it: compute the SHA-256 hex of your new password and replace below.
+  var PASS_HASH = "4625a81f62d0a6337b4a56a703a9c4f246984c6976e82b0d39aa2910c9f40232";
+  var KEY = "lichen_unlocked";
+  try { if (sessionStorage.getItem(KEY) === "1") return; } catch(e){}
+  document.documentElement.classList.add("locked");
+  async function sha256(s){
+    var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    var g = document.createElement("div");
+    g.id = "gate";
+    g.innerHTML = '<div class="box"><p class="k">The Lichen Project</p><h2>Private draft</h2>'+
+      '<input id="gate-in" type="password" autocomplete="off" placeholder="password" aria-label="password">'+
+      '<div><button id="gate-go" type="button">Enter</button></div>'+
+      '<p class="err" id="gate-err">Not quite.</p></div>';
+    document.body.appendChild(g);
+    var inp=g.querySelector("#gate-in"), err=g.querySelector("#gate-err");
+    async function go(){
+      if(await sha256(inp.value)===PASS_HASH){
+        try{sessionStorage.setItem(KEY,"1");}catch(e){}
+        document.documentElement.classList.remove("locked"); g.remove();
+      } else { err.classList.add("show"); inp.value=""; inp.focus(); }
+    }
+    g.querySelector("#gate-go").addEventListener("click", go);
+    inp.addEventListener("keydown", function(e){ if(e.key==="Enter") go(); });
+    inp.focus();
+  });
+})();
+</script>
+<!-- ===== END ACCESS GATE ===== -->
+</head>
+<body>
+
+<header class="site-head">
+  <a class="mark" href="index.html">The Lichen Project</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html">The Idea</a>
+    <a href="communities.html" aria-current="page">Contributors</a>
+    <a href="project.html">The Project</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="kicker reveal d1">Contributors</p>
+    <h1 class="reveal d1">Two fields, one question</h1>
+    <p class="subtitle reveal d2">
+      One community has spent years studying how to live well alongside natural, nonhuman minds.
+      The other is asking the same question in respect to artificial minds of our own making. 
+      
+      They have a lot to teach each other. 
+    </p>
+  </section>
+
+  <hr class="reveal d3">
+
+  <!-- MOTH -->
+  <section class="audience reveal d3">
+    <p class="label">More-Than-Human Life &nbsp;·&nbsp; NYU</p>
+    <h2>The MOTH Program</h2>
+    <p>
+      The More-Than-Human Life (MOTH) Program is an interdisciplinary initiative at NYU
+      School of Law, founded by C&eacute;sar Rodr&iacute;guez-Garavito and based in the
+      Earth Rights Research and Action (TERRA) program at the Center for Human Rights and
+      Global Justice. Its mission is to advance the rights and well-being of humans,
+      nonhumans, and the web of life that sustains them &mdash; re-embedding human life
+      within the larger living world rather than above it. MOTH gathers lawyers, scientists,
+      Indigenous leaders, artists, writers and philosophers, and treats art, storytelling
+      and direct attention to other life forms as serious instruments of inquiry. It is, in effect, a standing practice of working out how to recognise and
+      act well toward minds unlike our own &mdash; which is why it sits at the heart of this
+      proposal.
+    </p>
+    <p class="label" style="margin-top:24px;">Main efforts</p>
+    <ul class="plain">
+      <li><strong>The MOTH Festival of Ideas</strong> &mdash; an annual interdisciplinary gathering of thinkers and doers across law, ecology, philosophy, biology, Indigenous advocacy and the arts.</li>
+      <li><strong>The MOTH Fellowship &amp; Academy</strong> &mdash; a yearly cohort of practitioners and scholars incubating actionable work on more-than-human relations.</li>
+      <li><strong>The Global Course on More-Than-Human Rights</strong> &mdash; a recurring intensive extending the field internationally.</li>
+      <li><strong>More Than Human Rights</strong> &mdash; the founding book setting out the project's intellectual program.</li>
+    </ul>
+    <p class="links-row">
+      <a href="https://mothlife.org/" target="_blank" rel="noopener">mothlife.org</a>
+      <a href="https://mothlife.org/about/" target="_blank" rel="noopener">About &amp; mission</a>
+      <a href="https://mothlife.org/moth-fellowship/" target="_blank" rel="noopener">The Fellowship</a>
+      <a href="https://emergencemagazine.org/op_ed/more-than-human-rights/" target="_blank" rel="noopener">Founder's essay</a>
+    </p>
+  </section>
+
+  <hr>
+
+  <!-- PIBBSS / Principles of Intelligence -->
+  <section class="audience">
+    <p class="label">Principles of Intelligence</p>
+    <h2>Principles of Intelligence</h2>
+    <p>
+      Principles of Intelligence (PrincInt), is a research initiative
+      working to grow the AI safety field by drawing on the parallels between intelligent
+      behaviour in natural and artificial systems. Its conviction is that the safety problem
+      will not be solved by engineering choices on the model alone; it needs serious,
+      interdisciplinary engagement with the natural and social sciences &mdash; physics,
+      biology, complex systems, cognition. The organisation pairs researchers from these
+      fields with AI safety mentors, runs interpretability and theory work, and deliberately
+      keeps a wide aperture on what might count as progress. That wide aperture is the reason
+      this proposal is addressed to them: a community already persuaded that the answer may
+      lie outside the usual frame is the natural partner for an experiment that looks to the
+      living world.
+    </p>
+    <p class="label" style="margin-top:24px;">Main efforts</p>
+    <ul class="plain">
+      <li><strong>The PIBBSS Fellowship</strong> &mdash; a three-month interdisciplinary program pairing fellows from the complex-systems and natural sciences with AI safety mentors.</li>
+      <li><strong>Affiliateship &amp; Iliad Fellowship</strong> &mdash; longer-form research support drawing on the parallels between natural and artificial intelligence.</li>
+      <li><strong>Horizon Scanning</strong> &mdash; a standing effort to find under-explored research directions relevant to AI safety.</li>
+      <li><strong>The PIRAMID Project &amp; research highlights</strong> &mdash; the organisation's core technical and theoretical output.</li>
+    </ul>
+    <p class="links-row">
+      <a href="https://princint.ai/" target="_blank" rel="noopener">princint.ai</a>
+      <a href="https://princint.ai/about/" target="_blank" rel="noopener">About &amp; mission</a>
+      <a href="https://princint.ai/programs/fellowship/" target="_blank" rel="noopener">The Fellowship</a>
+      <a href="https://princint.ai/research-highlights/" target="_blank" rel="noopener">Research</a>
+    </p>
+  </section>
+
+  <hr>
+
+  <section class="audience">
+
+    <p class="links-row">
+      <a href="index.html">&larr; The idea</a>
+      <a href="project.html">The project &rarr;</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>The Lichen Project</span>
+  <span>Draft &mdash; for circulation among collaborators</span>
+</footer>
+
+</body>
+</html>
